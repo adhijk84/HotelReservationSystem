@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayora | Manage Rooms</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ee;
+            color: #302c25;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            position: fixed;
+            background: #292820;
+            color: white;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            color: #c5a16b;
+            font-family: Georgia, serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            margin-bottom: 55px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            padding: 16px 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #b89560;
+            color: white;
+        }
+
+        .logout-form {
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 15px 12px;
+            background: transparent;
+            border: 1px solid #b89560;
+            color: #c5a16b;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .logout-btn:hover {
+            background: #b89560;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+        }
+
+        .topbar p {
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .admin-label {
+            color: #a7834f;
+            font-weight: bold;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .add-room-btn {
+            background: #bd9a65;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-room-btn:hover {
+            background: #a9824e;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #276738;
+            border: 1px solid #b7dfbd;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 15px 0 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .table-section {
+            background: white;
+            padding: 30px;
+            border: 1px solid #eadcc6;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .table-section h2 {
+            font-family: Georgia, serif;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 17px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee7dc;
+            font-size: 14px;
+        }
+
+        th {
+            color: #a7834f;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .status {
+            color: #a7834f;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 35px;
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: relative;
+            }
+
+            .logout-form {
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo">STAYORA.</h2>
+
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_bookings' %}">Manage Bookings</a>
+        <a href="{% url 'manage_rooms' %}" class="active">Manage Rooms</a>
+        <a href="{% url 'manage_customers' %}">Manage Customers</a>
+        <a href="{% url 'manage_payments' %}">Payments</a>
+        <a href="/">View Website</a>
+
+        <form method="POST" action="/logout/" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">↪ Logout</button>
+        </form>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Manage Rooms</h1>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="success-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <p>View and monitor all Stayora rooms</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="admin-label">ADMIN PANEL</span>
+
+                <a href="{% url 'add_room' %}" class="add-room-btn">
+                    + Add New Room
+                </a>
+            </div>
+        </div>
+
+        <section class="table-section">
+
+            <h2>All Rooms</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Room ID</th>
+                        <th>Room Number</th>
+                        <th>Room Type</th>
+                        <th>Price / Night</th>
+                        <th>Capacity</th>
+                        <th>AC</th>
+                        <th>View</th>
+                        <th>Room Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for room in rooms %}
+                    <tr>
+                        <td>#{{ room.room_id }}</td>
+                        <td>{{ room.room_number }}</td>
+                        <td>{{ room.room_type }}</td>
+                        <td>₹{{ room.price_per_night }}</td>
+                        <td>{{ room.capacity }}</td>
+
+                        <td>
+                            {% if room.has_ac %}Yes{% else %}No{% endif %}
+                        </td>
+
+                        <td>{{ room.view_type }}</td>
+
+                        <td class="status">
+                            {{ room.room_status|default:"Not specified" }}
+                        </td>
+
+                        <td style="white-space: nowrap;">
+
+                            <a href="{% url 'edit_room' room.room_id %}"
+                               style="background:#bd9a65; color:white; padding:8px 14px;
+                                      border-radius:5px; text-decoration:none;">
+                                Edit
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'delete_room' room.room_id %}"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to delete room {{ room.room_number }}?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        style="background:#a94442; color:white; padding:8px 14px;
+                                               border:none; border-radius:5px; margin-left:5px;
+                                               cursor:pointer;">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No rooms found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

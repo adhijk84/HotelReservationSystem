@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmed | Stayora</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F8F5EF;
+            color: #29251F;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            background: #FFFEFA;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E9DFCE;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #29251F;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #8F7045;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 65px auto;
+            padding: 0 20px;
+        }
+
+        .success-card {
+            background: #FFFEFA;
+            border: 1px solid #E8D9BD;
+            border-radius: 12px;
+            padding: 45px;
+            box-shadow: 0 12px 35px rgba(90, 65, 30, 0.07);
+        }
+
+        .success-header {
+            text-align: center;
+            padding-bottom: 35px;
+            border-bottom: 1px solid #E9DFCE;
+        }
+
+        .check-icon {
+            width: 75px;
+            height: 75px;
+            border: 2px solid #B89560;
+            border-radius: 50%;
+            color: #B89560;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 20px;
+        }
+
+        .success-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #A17D49;
+            margin-bottom: 12px;
+        }
+
+        .success-header p {
+            color: #81796D;
+            font-size: 15px;
+        }
+
+        .booking-id {
+            margin-top: 20px;
+            color: #A17D49;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            padding: 28px 0;
+            border-bottom: 1px solid #E9DFCE;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 22px;
+            color: #302A21;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .detail-label {
+            color: #968A78;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #393127;
+            overflow-wrap: anywhere;
+        }
+
+        .amount-box {
+            background: #F5EFE4;
+            padding: 25px;
+            margin-top: 28px;
+            border: 1px solid #E4D4B7;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .amount-box span:first-child {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #A17D49;
+            font-weight: 700;
+        }
+
+        .status {
+            color: #8C6C3E;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            transition: 0.3s;
+        }
+
+        .btn-gold {
+            background: #B89560;
+            color: white;
+        }
+
+        .btn-gold:hover {
+            background: #967344;
+        }
+
+        .btn-outline {
+            border: 1px solid #B89560;
+            background: transparent;
+            color: #967344;
+        }
+
+        .btn-outline:hover {
+            background: #F5EFE4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #968A78;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .success-card {
+                padding: 25px 18px;
+            }
+
+            .success-header h1 {
+                font-size: 28px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .amount-box {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+        }
+
+        
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    body {
+        background: white;
+        font-size: 11px;
+    }
+
+    .navbar,
+    .buttons,
+    footer {
+        display: none !important;
+    }
+
+    .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .success-card {
+        padding: 18px 25px;
+        box-shadow: none;
+        border: 1px solid #D9C6A4;
+    }
+
+    .success-header {
+        padding-bottom: 18px;
+    }
+
+    .success-header h1 {
+        font-size: 27px;
+    }
+
+    .check-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 27px;
+        margin-bottom: 10px;
+    }
+
+    .section {
+        padding: 15px 0;
+        break-inside: avoid;
+    }
+
+    .section h2 {
+        font-size: 19px;
+        margin-bottom: 13px;
+    }
+
+    .details-grid {
+        gap: 15px;
+    }
+
+    .amount-box {
+        margin-top: 15px;
+        padding: 16px 20px;
+        break-inside: avoid;
+    }
+
+    .amount {
+        font-size: 23px;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}   
+
+/* Premium receipt refinements */
+
+.success-card {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 42px 55px;
+    background: #FFFEFA;
+    border: 1px solid #E5D6BC;
+    border-radius: 12px;
+}
+
+.success-header {
+    padding-bottom: 30px;
+}
+
+.success-header h1 {
+    font-size: 34px;
+    color: #A98249;
+    letter-spacing: 0.5px;
+}
+
+.success-header p {
+    font-size: 14px;
+    color: #817565;
+}
+
+.section {
+    padding: 25px 0;
+    border-bottom: 1px solid #E9DFCF;
+}
+
+.section h2 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #40372D;
+    margin-bottom: 22px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 35px;
+}
+
+.detail-label {
+    color: #A18C70;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    color: #40372D;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+.amount-box {
+    margin-top: 28px;
+    padding: 23px 28px;
+    background: #F5EFE4;
+    border: 1px solid #E4D2B3;
+    border-radius: 8px;
+}
+
+.amount {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #A98249;
+    font-weight: bold;
+}
+
+@media print {
+    .success-card {
+        max-width: none;
+        margin: 0 auto;
+        padding: 28px 38px;
+    }
+
+    .success-header {
+        padding-bottom: 22px;
+    }
+
+    .section {
+        padding: 19px 0;
+    }
+
+    .section h2 {
+        margin-bottom: 16px;
+    }
+
+    .amount-box {
+        margin-top: 20px;
+        padding: 18px 24px;
+    }
+
+    .amount {
+        font-size: 27px;
+    }
+}
+
+/* FINAL A4 RECEIPT PRINT REFINEMENT */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #29251F;
+        font-size: 11px;
+    }
+
+    .navbar,
+    .buttons,
+    footer {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .success-card {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 10mm;
+        border: 1px solid #D9C6A4;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .success-header {
+        padding-bottom: 18px;
+    }
+
+    .success-header h1 {
+        font-size: 26px;
+    }
+
+    .section {
+        padding: 14px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .section h2 {
+        font-size: 18px;
+        margin-bottom: 12px;
+    }
+
+    .details-grid {
+        gap: 14px 25px;
+    }
+
+    .detail-label {
+        font-size: 10px;
+    }
+
+    .detail-value {
+        font-size: 12px;
+    }
+
+    .amount-box {
+        padding: 15px 20px;
+        margin-top: 16px;
+        break-inside: avoid;
+    }
+
+    .amount {
+        font-size: 24px;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">STAYORA.</div>
+        <a href="/rooms/" class="nav-link">EXPLORE ROOMS</a>
+    </nav>
+
+    <main class="container">
+
+        <div class="success-card">
+
+            <div class="success-header">
+
+                <div class="check-icon">✓</div>
+
+                <h1>Booking Confirmed!</h1>
+
+                <p>Your luxury stay awaits. Thank you for choosing Stayora.</p>
+
+                <div class="booking-id">
+                    BOOKING ID: #{{ reservation.reservation_id }}
+                </div>
+
+            </div>
+
+            <div class="section">
+
+                <h2>Guest Information</h2>
+
+                <div class="details-grid">
+
+                    <div>
+                        <div class="detail-label">Full Name</div>
+                        <div class="detail-value">
+                            {{ reservation.customer.full_name }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Email Address</div>
+                        <div class="detail-value">
+                            {{ reservation.customer.email }}
+                        </div>
+                    </div>
+                    <div>
+    <div class="detail-label">Phone Number</div>
+    <div class="detail-value">
+        {{ reservation.customer.phone }}
+    </div>
+</div>
+
+<div>
+    <div class="detail-label">Address</div>
+    <div class="detail-value">
+        {{ reservation.customer.address }}
+    </div>
+</div>
+
+                </div>
+
+            </div>
+
+            <div class="section">
+
+                <h2>Room Details</h2>
+
+                <div class="details-grid">
+
+                    <div>
+                        <div class="detail-label">Room Number</div>
+                        <div class="detail-value">
+                            {{ reservation.room.room_number }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Room Type</div>
+                        <div class="detail-value">
+                            {{ reservation.room.room_type }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Price Per Night</div>
+                        <div class="detail-value">
+                            ₹{{ reservation.room.price_per_night }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Booking Status</div>
+                        <div class="detail-value status">
+                            {{ reservation.booking_status }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="section">
+
+                <h2>Stay Information</h2>
+
+                <div class="details-grid">
+
+                    <div>
+                        <div class="detail-label">Check-in Date</div>
+                        <div class="detail-value">
+                            {{ reservation.check_in_date|date:"d M, Y" }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Check-out Date</div>
+                        <div class="detail-value">
+                            {{ reservation.check_out_date|date:"d M, Y" }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Number of Guests</div>
+                        <div class="detail-value">
+                            {{ reservation.number_of_guests }}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="detail-label">Number of Nights</div>
+                        <div class="detail-value">
+                          {{ nights }}
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="section">
+    <h2>Booking Information</h2>
+
+    <div class="details-grid">
+        <div>
+            <div class="detail-label">Booking Date & Time</div>
+            <div class="detail-value">
+                {{ reservation.booking_date|date:"d M Y, h:i A" }}
+            </div>
+        </div>
+    </div>
+</div>
+            <div class="section">
+    <h2>Payment Information</h2>
+
+    <div class="details-grid">
+        <div>
+            <div class="detail-label">Payment Method</div>
+            <div class="detail-value">
+                {{ reservation.payment_method }}
+            </div>
+        </div>
+
+        <div>
+            <div class="detail-label">Payment Status</div>
+            <div class="detail-value">
+                {{ reservation.payment_status }}
+            </div>
+        </div>
+
+        {% if reservation.upi_app %}
+        <div>
+            <div class="detail-label">UPI Application</div>
+            <div class="detail-value">
+                {{ reservation.upi_app }}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+            <div class="amount-box">
+
+                <span>Total Booking Amount</span>
+
+                <span class="amount">
+                    ₹{{ reservation.total_amount }}
+                </span>
+
+            </div>
+
+            <div class="buttons">
+
+                <button class="btn btn-gold" onclick="window.print()">
+                    Download / Print Receipt
+                </button>
+
+                <a href="/rooms/" class="btn btn-outline">
+                    Back to Rooms
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2026 Stayora. Experience Luxury. Embrace Comfort.
+    </footer>
+
+</body>
+</html>

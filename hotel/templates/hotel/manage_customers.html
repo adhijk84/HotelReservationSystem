@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayora | Manage Customers</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ef;
+            color: #29251f;
+        }
+
+        .sidebar {
+            width: 275px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #29271f;
+            padding: 35px 27px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            color: #bd9a65;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            margin-bottom: 65px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 17px 13px;
+            margin-bottom: 9px;
+            border-radius: 7px;
+            font-size: 17px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #bd9a65;
+        }
+
+        .logout-form {
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 15px 13px;
+            background: transparent;
+            border: 1px solid #bd9a65;
+            color: #bd9a65;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .logout-btn:hover {
+            background: #bd9a65;
+            color: white;
+        }
+
+        .main {
+            margin-left: 275px;
+            padding: 45px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-top: 9px;
+            font-size: 17px;
+        }
+
+        .admin-label {
+            color: #bd9a65;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .summary-card,
+        .table-card {
+            background: white;
+            border: 1px solid #eadbc5;
+            border-radius: 13px;
+            padding: 30px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            font-size: 19px;
+        }
+
+        .summary-card strong {
+            color: #bd9a65;
+            font-size: 27px;
+        }
+
+        .table-card h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 25px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 13px 15px;
+            border: 1px solid #dfceb6;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-form button {
+            padding: 13px 23px;
+            background: #bd9a65;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-form button:hover {
+            background: #a9824e;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th {
+            color: #ae8247;
+            font-size: 13px;
+            text-align: left;
+            padding: 17px 13px;
+            border-bottom: 1px solid #eee5da;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 19px 13px;
+            border-bottom: 1px solid #eee5da;
+            font-size: 15px;
+        }
+
+        .customer-id {
+            font-weight: bold;
+            color: #bd9a65;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #888;
+        }
+
+        .clear-search {
+            color: #a9824e;
+            text-decoration: none;
+            align-self: center;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+                padding: 25px 15px;
+            }
+
+            .main {
+                margin-left: 210px;
+                padding: 25px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                font-size: 14px;
+            }
+
+            .logout-form {
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2 class="logo">STAYORA.</h2>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'manage_bookings' %}">Manage Bookings</a>
+    <a href="{% url 'manage_rooms' %}">Manage Rooms</a>
+    <a href="{% url 'manage_customers' %}" class="active">Manage Customers</a>
+    <a href="{% url 'manage_payments' %}">Payments</a>
+    <a href="/">View Website</a>
+
+    <form method="POST" action="/logout/" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">↪ Logout</button>
+    </form>
+</aside>
+
+<main class="main">
+
+    <div class="page-header">
+        <div>
+            <h1>Manage Customers</h1>
+            <p class="subtitle">View and manage all Stayora customers</p>
+        </div>
+
+        <span class="admin-label">ADMIN PANEL</span>
+    </div>
+
+    <section class="summary-card">
+        Total Customers:
+        <strong>{{ customers.count }}</strong>
+    </section>
+
+    <section class="table-card">
+
+        <h2>All Customers</h2>
+
+        <form method="GET" class="search-form">
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name, email or phone..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+
+            {% if search_query %}
+                <a href="{% url 'manage_customers' %}" class="clear-search">
+                    Clear
+                </a>
+            {% endif %}
+        </form>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Full Name</th>
+                        <th>Action</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for customer in customers %}
+                    <tr>
+                        <td class="customer-id">
+                            #{{ customer.customer_id }}
+                        </td>
+
+                        <td>{{ customer.full_name }}</td>
+
+                        <td>
+                            <a href="{% url 'customer_details' customer.customer_id %}"
+                               style="background:#bd9a65; color:white; padding:8px 13px;
+                                      border-radius:5px; text-decoration:none; white-space:nowrap;">
+                                View Details
+                            </a>
+                        </td>
+
+                        <td>{{ customer.email|default:"Not provided" }}</td>
+                        <td>{{ customer.phone|default:"Not provided" }}</td>
+                        <td>{{ customer.address|default:"Not provided" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No customers found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

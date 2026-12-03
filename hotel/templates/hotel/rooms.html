@@ -1,0 +1,865 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms | Stayora</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f6f2;
+            color: #252525;
+        }
+
+        header {
+            background: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            margin-left: 35px;
+            text-decoration: none;
+            color: #222;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .heading h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            padding: 20px 8% 70px;
+        }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .room-card h2 {
+            font-family: Georgia, serif;
+            margin-bottom: 15px;
+        }
+
+        .room-card p {
+            margin: 12px 0;
+            color: #666;
+        }
+
+        .price {
+            color: #a8895c;
+            font-size: 23px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .price span {
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        footer {
+            background: #252525;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+        }
+
+/* LUXURY ROOM FILTER SECTION */
+
+
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 18px;
+
+    background: #ffffff;
+    padding: 24px 28px;
+    margin: 25px 0 38px;
+
+    border: 1px solid #e8dfd2;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(40, 30, 20, 0.05);
+}
+
+.filter-form select {
+    width: 100%;
+    min-width: 0;
+}
+
+.filter-form button {
+    white-space: nowrap;
+    padding: 14px 20px;
+    font-size: 12px;
+}
+
+
+/* Dropdown styling */
+
+.filter-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 18px;
+
+    background-color: #faf8f5;
+    color: #333;
+
+    border: 1px solid #e5daca;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+
+    cursor: pointer;
+    outline: none;
+    transition: 0.3s;
+}
+
+.filter-form select:focus {
+    border-color: #b89560;
+    box-shadow: 0 0 0 3px rgba(184, 149, 96, 0.12);
+}
+
+/* Apply button */
+
+.filter-form button {
+    padding: 14px 30px;
+
+    background: #b89560;
+    color: white;
+
+    border: 1px solid #b89560;
+    border-radius: 8px;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-form button:hover {
+    background: #967447;
+    border-color: #967447;
+    transform: translateY(-2px);
+}
+
+/* Room grid spacing */
+
+
+/* ===== LUXURY ROOM CARDS ===== */
+
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.room-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.room-image {
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+}
+
+.room-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.room-card:hover .room-image img {
+    transform: scale(1.06);
+}
+
+.room-badge {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: #b89560;
+    color: white;
+    padding: 8px 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 3px;
+}
+
+.room-content {
+    padding: 25px;
+}
+
+.room-category {
+    color: #b89560;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.room-content h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    color: #222;
+    margin-bottom: 18px;
+}
+
+.room-details p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.room-bottom {
+    border-top: 1px solid #eee;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.room-content .price {
+    color: #b89560;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.room-content .price span {
+    font-size: 13px;
+    font-weight: normal;
+    color: #888;
+}
+.no-rooms-message {
+    text-align: center;
+    padding: 60px 20px;
+    margin: 20px auto;
+}
+
+.no-rooms-message h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #252525;
+    margin-bottom: 12px;
+}
+
+.no-rooms-message p {
+    font-size: 16px;
+    color: #777;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .room-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .room-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.book-btn {
+    display: inline-block;
+    background: #bd9860;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    background: #a47e49;
+}
+
+/* =====================================
+   STAYORA - LUXURY ROOMS THEME
+===================================== */
+
+body {
+    background: #F7F4EE;
+    color: #40372D;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+
+header {
+    background: #FFFEFA;
+    padding: 28px 8%;
+    border-bottom: 1px solid #E9DFCF;
+}
+
+.logo {
+    color: #252018;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: #40372D;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #B89560;
+}
+
+/* PAGE HEADING */
+
+.heading {
+    padding: 65px 20px 35px;
+    text-align: center;
+}
+
+.heading h1 {
+    font-family: Georgia, serif;
+    font-size: 43px;
+    color: #40372D;
+    margin-bottom: 15px;
+}
+
+.heading p {
+    color: #817565;
+    font-size: 16px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    padding: 25px 8% 80px;
+}
+
+/* FILTER SECTION */
+
+.filter-form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: #FFFEFA;
+    border: 1px solid #E8D9C1;
+    border-radius: 16px;
+    padding: 28px;
+    gap: 16px;
+    box-shadow: 0 8px 25px rgba(64, 55, 45, 0.04);
+}
+
+.filter-form select {
+    background: #FAF8F4;
+    border: 1px solid #E5D8C5;
+    border-radius: 8px;
+    color: #40372D;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.filter-form select:focus {
+    border-color: #B89560;
+}
+
+.filter-form button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    min-width: 210px;
+    padding: 15px 30px;
+    background: #B89560;
+    color: white;
+    border: 1px solid #B89560;
+    border-radius: 5px;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.filter-form button:hover {
+    background: #967447;
+}
+
+/* ROOM GRID */
+
+.room-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* ROOM CARDS */
+
+.room-card {
+    background: #FFFEFA;
+    border: 1px solid #EEE5D9;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(64, 55, 45, 0.06);
+    transition: 0.3s ease;
+}
+
+.room-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(64, 55, 45, 0.12);
+}
+
+/* ROOM IMAGE */
+
+.room-image {
+    height: 245px;
+    overflow: hidden;
+}
+
+.room-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* AVAILABILITY BADGE */
+
+.room-badge {
+    background: #B89560;
+    color: white;
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ROOM CONTENT */
+
+.room-content {
+    padding: 25px;
+}
+
+.room-category {
+    color: #B89560;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.room-content h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: #40372D;
+    margin-bottom: 18px;
+}
+
+.room-details p {
+    color: #817565;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+/* PRICE AND BOOKING BUTTON */
+
+.room-bottom {
+    border-top: 1px solid #E9DFCF;
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.room-content .price {
+    color: #A98249;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.room-content .price span {
+    color: #918577;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* BOOK NOW BUTTON */
+
+.book-btn {
+    display: block;
+    text-align: center;
+    background: #B89560;
+    color: white;
+    padding: 14px 20px;
+    border: 1px solid #B89560;
+    border-radius: 5px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.book-btn:hover {
+    background: #967447;
+    border-color: #967447;
+}
+
+/* NO ROOMS MESSAGE */
+
+.no-rooms-message {
+    background: #FFFEFA;
+    border: 1px solid #E8D9C1;
+    border-radius: 12px;
+}
+
+.no-rooms-message h2 {
+    color: #40372D;
+    font-family: Georgia, serif;
+}
+
+.no-rooms-message p {
+    color: #817565;
+}
+
+/* FOOTER */
+
+footer {
+    background: #F1EBE1;
+    color: #817565;
+    border-top: 1px solid #E5D8C5;
+    padding: 28px;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .room-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 30px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    .heading h1 {
+        font-size: 32px;
+    }
+
+    .room-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form button {
+        grid-column: 1;
+        width: 100%;
+    }
+}
+/* DATE SEARCH FIELDS */
+
+.filter-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.date-field label {
+    color: #817565;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.date-field input {
+    width: 100%;
+    padding: 15px;
+    background: #FAF8F4;
+    border: 1px solid #E5D8C5;
+    border-radius: 8px;
+    color: #40372D;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.date-field input:focus {
+    outline: none;
+    border-color: #B89560;
+    box-shadow: 0 0 0 3px rgba(184, 149, 96, 0.12);
+}
+
+.date-error {
+    background: #fff0ed;
+    color: #a33c32;
+    border: 1px solid #f0c8c1;
+    padding: 13px 18px;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .filter-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">STAYORA.</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/rooms/">Rooms</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Discover Our Rooms</h1>
+    <p>Find the perfect space for your next getaway.</p>
+</section>
+
+<main class="container">
+
+<form method="GET" class="filter-form">
+    <div class="date-field">
+    <label for="check_in">Check-in Date</label>
+    <input
+        type="date"
+        id="check_in"
+        name="check_in"
+        value="{{ check_in }}"
+    >
+</div>
+
+<div class="date-field">
+    <label for="check_out">Check-out Date</label>
+    <input
+        type="date"
+        id="check_out"
+        name="check_out"
+        value="{{ check_out }}"
+    >
+</div>
+
+    <select name="sort">
+        <option value="">Sort by Price</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+    </select>
+
+    <select name="ac">
+        <option value="all">All Rooms</option>
+        <option value="ac">AC</option>
+        <option value="non_ac">Non-AC</option>
+    </select>
+
+    <select name="view">
+        <option value="all">All Views</option>
+        <option value="city">City View</option>
+        <option value="beach">Beach View</option>
+        <option value="pool">Pool View</option>
+    </select>
+    <select name="room_type">
+    <option value="all">All Room Types</option>
+    <option value="Single">Single</option>
+    <option value="Double">Double</option>
+    <option value="Deluxe">Deluxe</option>
+    <option value="Suite">Suite</option>
+</select>
+
+    <button type="submit">Apply Filters</button>
+
+</form>
+{% if date_error %}
+    <div class="date-error">
+        {{ date_error }}
+    </div>
+{% endif %}
+
+    <div class="room-grid">
+
+        {% for room in rooms %}
+
+        
+<div class="room-card">
+
+    <div class="room-image">
+        {% if room.room_number == '104' %}
+    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+         alt="Luxury Pool View Suite">
+{% elif room.view_type == 'Beach' and room.room_type == 'Suite' %}
+        
+    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900"
+         alt="Luxury Beach Suite">
+
+{% elif room.view_type == 'Beach' and room.room_type == 'Deluxe' %}
+    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900"
+         alt="Deluxe Beach Room">
+
+{% elif room.view_type == 'Beach' and room.room_type == 'Double' %}
+    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900"
+         alt="Beach Double Room">
+
+{% elif room.view_type == 'Beach' %}
+    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900"
+         alt="Beach View Room">
+
+{% elif room.room_type == 'Suite' %}
+    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+         alt="Luxury Suite">
+
+{% elif room.room_type == 'Deluxe' %}
+    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=900"
+         alt="Deluxe Room">
+
+{% elif room.room_type == 'Double' %}
+    <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=900"
+         alt="Double Room">
+
+{% else %}
+    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=900"
+         alt="Single City Room">
+{% endif %}
+        <span class="room-badge">{{ room.room_status }}</span>
+    </div>
+
+    <div class="room-content">
+
+        <p class="room-category">{{ room.room_type }}</p>
+
+        <h2>Room {{ room.room_number }}</h2>
+
+        <div class="room-details">
+            <p>Capacity: {{ room.capacity }} Guests</p>
+
+            <p>
+                Air Conditioning:
+                {% if room.has_ac %}
+                    AC
+                {% else %}
+                    Non-AC
+                {% endif %}
+            </p>
+
+            <p>View: {{ room.view_type }}</p>
+        </div>
+
+        <div class="room-bottom">
+    <div class="price">
+        ₹{{ room.price_per_night }}
+        <span>/ night</span>
+    </div>
+
+    <a href="{% url 'book_room' room.room_id %}" class="book-btn">Book Now</a>
+</div>
+
+    </div>
+</div>
+
+
+        {% empty %}
+
+<div class="no-rooms-message">
+    <h2>No Rooms Found!</h2>
+    <p>
+        Sorry, no rooms match your selected preferences.
+        Please try changing your filters.
+    </p>
+</div>
+
+{% endfor %}
+
+    </div>
+</main>
+
+<footer>
+    © 2026 Stayora. All Rights Reserved.
+</footer>
+
+</body>
+</html>

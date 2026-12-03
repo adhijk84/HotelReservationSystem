@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayora | Manage Bookings</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ee;
+            color: #302c25;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #292820;
+            color: white;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            color: #c5a16b;
+            font-family: Georgia, serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+            margin-bottom: 55px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            padding: 16px 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            background: #b89560;
+            color: white;
+        }
+
+        .logout-form {
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 15px 12px;
+            background: transparent;
+            border: 1px solid #b89560;
+            color: #c5a16b;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .logout-btn:hover {
+            background: #b89560;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+        }
+
+        .topbar p {
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .admin-label {
+            color: #a7834f;
+            font-weight: bold;
+        }
+
+        .booking-count {
+            background: white;
+            border: 1px solid #eadcc6;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 25px;
+        }
+
+        .booking-count span {
+            color: #a7834f;
+            font-size: 25px;
+            font-family: Georgia, serif;
+            font-weight: bold;
+        }
+
+        .filter-section {
+            background: white;
+            border: 1px solid #eadcc6;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto auto;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .filter-form input,
+        .filter-form select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #eadcc6;
+            border-radius: 6px;
+            background: #fffdf9;
+            font-size: 14px;
+            color: #302c25;
+        }
+
+        .filter-btn,
+        .reset-btn {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .filter-btn {
+            background: #b89560;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #eee8de;
+            color: #302c25;
+        }
+
+        .filter-btn:hover {
+            background: #a7834f;
+        }
+
+        .table-section {
+            background: white;
+            padding: 30px;
+            border: 1px solid #eadcc6;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .table-section h2 {
+            font-family: Georgia, serif;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 17px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee7dc;
+            font-size: 14px;
+        }
+
+        th {
+            color: #a7834f;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .status {
+            color: #a7834f;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            color: #888;
+            padding: 35px;
+        }
+
+        @media (max-width: 1100px) {
+            .filter-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .logout-form {
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo">STAYORA.</h2>
+
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_bookings' %}" class="active">Manage Bookings</a>
+        <a href="{% url 'manage_rooms' %}">Manage Rooms</a>
+        <a href="{% url 'manage_customers' %}">Manage Customers</a>
+        <a href="{% url 'manage_payments' %}">Payments</a>
+        <a href="{% url 'home' %}">View Website</a>
+
+        <form method="POST" action="/logout/" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">↪ Logout</button>
+        </form>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Manage Bookings</h1>
+                <p>View and monitor all Stayora reservations</p>
+            </div>
+
+            <span class="admin-label">ADMIN PANEL</span>
+        </div>
+
+        <div class="booking-count">
+            Total Reservations:
+            <span>{{ bookings|length }}</span>
+        </div>
+
+        <section class="filter-section">
+            <form method="GET" class="filter-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search booking ID or guest name..."
+                    value="{{ search_query }}"
+                >
+
+                <select name="payment_status">
+                    <option value="">All Payment Statuses</option>
+                    <option value="Pending" {% if payment_filter == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="Paid" {% if payment_filter == 'Paid' %}selected{% endif %}>Paid</option>
+                    <option value="Failed" {% if payment_filter == 'Failed' %}selected{% endif %}>Failed</option>
+                </select>
+
+                <select name="booking_status">
+                    <option value="">All Booking Statuses</option>
+                    <option value="Confirmed" {% if booking_filter == 'Confirmed' %}selected{% endif %}>Confirmed</option>
+                    <option value="Cancelled" {% if booking_filter == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+
+                <button type="submit" class="filter-btn">Search</button>
+
+                <a href="{% url 'manage_bookings' %}" class="reset-btn">Reset</a>
+
+            </form>
+        </section>
+
+        <section class="table-section">
+
+            <h2>All Reservations</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Room Number</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Guests</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Payment Status</th>
+                        <th>Booking Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'booking_details' booking.reservation_id %}">
+                                #{{ booking.reservation_id }}
+                            </a>
+                        </td>
+                        <td>{{ booking.customer.full_name }}</td>
+                        <td>{{ booking.room.room_number }}</td>
+                        <td>{{ booking.check_in_date|date:"d M Y" }}</td>
+                        <td>{{ booking.check_out_date|date:"d M Y" }}</td>
+                        <td>{{ booking.number_of_guests }}</td>
+                        <td>₹{{ booking.total_amount }}</td>
+                        <td>{{ booking.payment_method|default:"Not specified" }}</td>
+                        <td class="status">{{ booking.payment_status|default:"Pending" }}</td>
+                        <td class="status">{{ booking.booking_status|default:"Confirmed" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="10" class="empty">
+                            No reservations found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

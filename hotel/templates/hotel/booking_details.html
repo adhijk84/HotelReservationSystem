@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayora | Booking Details</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f4ee;
+            color: #302c25;
+        }
+
+        .header {
+            background: white;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eadcc6;
+        }
+
+        .logo {
+            font: bold 30px Georgia, serif;
+            letter-spacing: 3px;
+            color: #b89560;
+        }
+
+        .header a {
+            color: #a7834f;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font: bold 36px Georgia, serif;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #eadcc6;
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .booking-id {
+            color: #b89560;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font: bold 23px Georgia, serif;
+            margin-bottom: 22px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .detail-label {
+            color: #a7834f;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .status {
+            color: #b89560;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #a7834f;
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 22px;
+            }
+        }
+        .admin-navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.admin-navigation a {
+    text-decoration: none;
+    color: #b99155;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.admin-navigation a:hover {
+    color: #80602e;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .admin-navigation {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2 class="logo">STAYORA.</h2>
+
+    <nav class="admin-navigation">
+        <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+        <a href="{% url 'manage_bookings' %}">Bookings</a>
+        <a href="{% url 'manage_rooms' %}">Rooms</a>
+        <a href="{% url 'manage_customers' %}">Customers</a>
+        <a href="{% url 'manage_payments' %}">Payments</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <h1>Booking Details</h1>
+    <p class="subtitle">Complete reservation information</p>
+
+    <section class="card">
+
+        <div class="booking-id">
+            Booking ID: #{{ booking.reservation_id }}
+        </div>
+
+        <h2>Guest Information</h2>
+
+        <div class="details-grid">
+            <div>
+                <p class="detail-label">Full Name</p>
+                <p class="detail-value">{{ booking.customer.full_name }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Email Address</p>
+                <p class="detail-value">{{ booking.customer.email|default:"Not provided" }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Phone Number</p>
+                <p class="detail-value">{{ booking.customer.phone|default:"Not provided" }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Address</p>
+                <p class="detail-value">{{ booking.customer.address|default:"Not provided" }}</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Room Information</h2>
+
+        <div class="details-grid">
+            <div>
+                <p class="detail-label">Room Number</p>
+                <p class="detail-value">{{ booking.room.room_number }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Room Type</p>
+                <p class="detail-value">{{ booking.room.room_type }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Price Per Night</p>
+                <p class="detail-value">₹{{ booking.room.price_per_night }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Number of Guests</p>
+                <p class="detail-value">{{ booking.number_of_guests }}</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Reservation Information</h2>
+
+        <div class="details-grid">
+            <div>
+                <p class="detail-label">Check-in Date</p>
+                <p class="detail-value">{{ booking.check_in_date|date:"d M Y" }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Check-out Date</p>
+                <p class="detail-value">{{ booking.check_out_date|date:"d M Y" }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Total Amount</p>
+                <p class="detail-value">₹{{ booking.total_amount }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Booking Status</p>
+                <p class="detail-value status">{{ booking.booking_status }}</p>
+            </div>
+
+            <div>
+                <p class="detail-label">Payment Method</p>
+                <p class="detail-value">{{ booking.payment_method|default:"Not specified" }}</p>
+            </div>
+
+            <div>
+    <p class="detail-label">Payment Status</p>
+
+    <p class="detail-value status">
+        {{ booking.payment_status|default:"Pending" }}
+    </p>
+
+    <form method="POST"
+          action="{% url 'update_payment_status' booking.reservation_id %}"
+          style="margin-top: 15px;">
+
+        {% csrf_token %}
+
+        <select name="payment_status"
+                style="padding: 10px; border: 1px solid #eadcc6; border-radius: 5px;">
+
+            <option value="Pending"
+                {% if booking.payment_status == 'Pending' %}selected{% endif %}>
+                Pending
+            </option>
+
+            <option value="Paid"
+                {% if booking.payment_status == 'Paid' %}selected{% endif %}>
+                Paid
+            </option>
+
+        </select>
+
+        <button type="submit"
+                style="background: #b89560; color: white; border: none;
+                       padding: 10px 16px; border-radius: 5px;
+                       cursor: pointer; margin-left: 5px;">
+            Update
+        </button>
+
+    </form>
+</div>
+
+            <div>
+                <p class="detail-label">UPI App</p>
+                <p class="detail-value">{{ booking.upi_app|default:"Not applicable" }}</p>
+            </div>
+        </div>
+
+    </section>
+    {% if booking.booking_status == 'Confirmed' %}
+
+<div class="card">
+    <h2>Booking Actions</h2>
+
+    <p style="color: #888; margin-bottom: 20px;">
+        Need to cancel this reservation?
+    </p>
+
+    <form method="POST"
+          action="{% url 'cancel_booking' booking.reservation_id %}"
+          onsubmit="return confirm('Are you sure you want to cancel this booking?');">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                style="background: #a94442;
+                       color: white;
+                       border: none;
+                       padding: 12px 22px;
+                       border-radius: 5px;
+                       cursor: pointer;">
+            Cancel Booking
+        </button>
+
+    </form>
+</div>
+
+{% endif %}
+
+    <a class="back-link" href="{% url 'manage_bookings' %}">
+        ← Return to Manage Bookings
+    </a>
+
+</main>
+
+</body>
+</html>

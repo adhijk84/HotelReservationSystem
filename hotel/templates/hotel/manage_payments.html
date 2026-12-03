@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayora | Manage Payments</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f3ed;
+            color: #29251f;
+        }
+
+        .sidebar {
+            width: 275px;
+            height: 100vh;
+            background: #29271f;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 35px 28px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            color: #c5a16a;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            letter-spacing: 3px;
+            margin-bottom: 65px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 13px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #bd9b68;
+        }
+
+        .logout-form {
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            width: 100%;
+            background: transparent;
+            color: #c5a16a;
+            border: 1px solid #bd9b68;
+            padding: 15px 13px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .logout-btn:hover {
+            background: #bd9b68;
+            color: white;
+        }
+
+        .main {
+            margin-left: 275px;
+            padding: 45px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+        }
+
+        .subtitle {
+            color: #888;
+            margin-top: 8px;
+            font-size: 17px;
+        }
+
+        .admin-label {
+            color: #b68e54;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card,
+        .table-section {
+            background: white;
+            border: 1px solid #eadbc5;
+            border-radius: 13px;
+        }
+
+        .stat-card {
+            padding: 25px;
+        }
+
+        .stat-card p {
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            color: #bd9b68;
+            font-size: 28px;
+        }
+
+        .table-section {
+            padding: 30px;
+        }
+
+        h2.section-title {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 25px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 13px;
+            border: 1px solid #e4d2b8;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .filters input {
+            flex: 1;
+        }
+
+        .filters button {
+            background: #bd9b68;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .filters button:hover {
+            background: #a9824e;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th {
+            color: #ae8146;
+            font-size: 13px;
+            text-align: left;
+            padding: 17px 12px;
+            border-bottom: 1px solid #eadbc5;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 19px 12px;
+            border-bottom: 1px solid #eee5d9;
+            font-size: 14px;
+        }
+
+        .status {
+            color: #bd9255;
+            font-weight: bold;
+        }
+
+        .paid {
+            color: #32835a;
+        }
+
+        .pending {
+            color: #bd9255;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+
+        @media (max-width: 1000px) {
+            .main {
+                margin-left: 0;
+                padding: 25px;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logout-form {
+                margin-top: 15px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">STAYORA.</div>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'manage_bookings' %}">Manage Bookings</a>
+    <a href="{% url 'manage_rooms' %}">Manage Rooms</a>
+    <a href="{% url 'manage_customers' %}">Manage Customers</a>
+    <a href="{% url 'manage_payments' %}" class="active">Payments</a>
+    <a href="/">View Website</a>
+
+    <form method="POST" action="/logout/" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">↪ Logout</button>
+    </form>
+</aside>
+
+<main class="main">
+
+    <div class="page-header">
+        <div>
+            <h1>Manage Payments</h1>
+            <p class="subtitle">Track and monitor all Stayora transactions</p>
+        </div>
+        <div class="admin-label">ADMIN PANEL</div>
+    </div>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Transactions</p>
+            <h2>{{ total_transactions }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Paid Transactions</p>
+            <h2>{{ paid_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Transactions</p>
+            <h2>{{ pending_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Revenue</p>
+            <h2>₹{{ total_revenue|floatformat:2 }}</h2>
+        </div>
+
+    </section>
+
+    <section class="table-section">
+
+        <h2 class="section-title">All Payments</h2>
+
+        <form method="GET" class="filters">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by booking ID or customer name..."
+                value="{{ search_query }}"
+            >
+
+            <select name="payment_status">
+                <option value="">All Payment Status</option>
+                <option value="Paid" {% if payment_filter == 'Paid' %}selected{% endif %}>
+                    Paid
+                </option>
+                <option value="Pending" {% if payment_filter == 'Pending' %}selected{% endif %}>
+                    Pending
+                </option>
+            </select>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div class="table-wrapper">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>PAYMENT ID</th>
+                        <th>BOOKING ID</th>
+                        <th>CUSTOMER</th>
+                        <th>ROOM</th>
+                        <th>AMOUNT</th>
+                        <th>PAYMENT METHOD</th>
+                        <th>PAYMENT STATUS</th>
+                        <th>BOOKING STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for payment in payments %}
+                    <tr>
+                        <td>#{{ payment.reservation_id }}</td>
+
+                        <td>
+                            <a href="{% url 'booking_details' payment.reservation_id %}">
+                                #{{ payment.reservation_id }}
+                            </a>
+                        </td>
+
+                        <td>{{ payment.customer.full_name }}</td>
+
+                        <td>{{ payment.room.room_number }}</td>
+
+                        <td>₹{{ payment.total_amount|floatformat:2 }}</td>
+
+                        <td>{{ payment.payment_method|default:"Not specified" }}</td>
+
+                        <td>
+                            <span class="status {% if payment.payment_status == 'Paid' %}paid{% else %}pending{% endif %}">
+                                {{ payment.payment_status|default:"Pending" }}
+                            </span>
+                        </td>
+
+                        <td>{{ payment.booking_status }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No payment records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

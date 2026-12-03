@@ -1,0 +1,320 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayora | Add Room</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f4ef;
+            color: #29251f;
+        }
+
+        .sidebar {
+            width: 275px;
+            height: 100vh;
+            background: #29271f;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 35px 27px;
+        }
+
+        .logo {
+            color: #c5a16a;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            margin-bottom: 65px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 13px;
+            margin-bottom: 8px;
+            border-radius: 7px;
+        }
+
+        .sidebar a.active {
+            background: #bd9a65;
+        }
+
+        .main {
+            margin-left: 275px;
+            padding: 45px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 25px 30px;
+            border: 1px solid #eadcc8;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-family: Georgia, serif;
+            font-size: 29px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border: 1px solid #eadcc8;
+            border-radius: 12px;
+            max-width: 850px;
+        }
+
+        .form-card h2 {
+            font-family: Georgia, serif;
+            margin-bottom: 30px;
+            font-size: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 23px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #75552f;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfd3c2;
+            border-radius: 6px;
+            background: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: #bd9a65;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #bd9a65;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #eee9e1;
+            color: #333;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .back-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #bd9a65;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.back-link:hover {
+    color: #8f6c3e;
+    transform: translateX(-3px);
+}
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">STAYORA.</div>
+
+    <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+    <a href="{% url 'manage_bookings' %}">Manage Bookings</a>
+    <a href="{% url 'manage_rooms' %}" class="active">Manage Rooms</a>
+    <a href="/admin/">Manage Customers</a>
+    <a href="/admin/">Payments</a>
+    <a href="{% url 'home' %}">View Website</a>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>Add New Room</h1>
+
+<a href="{% url 'manage_rooms' %}" class="back-link">
+    ← Back to Manage Rooms
+</a>
+
+</div>
+
+    <div class="form-card">
+        <h2>Room Information</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Room Number</label>
+                    <input type="text" name="room_number"
+                           placeholder="Example: 109" required>
+                    {% if errors.room_number %}
+                        <p class="error">{{ errors.room_number }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <label>Room Type</label>
+                    <select name="room_type" required>
+                        <option value="">Select Room Type</option>
+                        <option value="Single">Single</option>
+                        <option value="Double">Double</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Suite">Suite</option>
+                    </select>
+                    {% if errors.room_type %}
+                        <p class="error">{{ errors.room_type }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <label>Price Per Night (₹)</label>
+                    <input type="number" name="price_per_night"
+                           min="0.01" step="0.01"
+                           placeholder="Example: 2500" required>
+                    {% if errors.price %}
+                        <p class="error">{{ errors.price }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <label>Room Capacity</label>
+                    <input type="number" name="capacity"
+                           min="1" placeholder="Example: 2" required>
+                    {% if errors.capacity %}
+                        <p class="error">{{ errors.capacity }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <label>Room Status</label>
+                    <select name="room_status" required>
+                        <option value="Available">Available</option>
+                        <option value="Active">Active</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                    {% if errors.room_status %}
+                        <p class="error">{{ errors.room_status }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="field">
+                    <label>Air Conditioning</label>
+                    <select name="has_ac">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Room View</label>
+                    <select name="view_type" required>
+                        <option value="City">City View</option>
+                        <option value="Beach">Beach View</option>
+                        <option value="Pool">Pool View</option>
+                    </select>
+                    {% if errors.view_type %}
+                        <p class="error">{{ errors.view_type }}</p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn save-btn">
+                    Save Room
+                </button>
+
+                <a href="{% url 'manage_rooms' %}"
+                   class="btn cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+
+</body>
+</html>

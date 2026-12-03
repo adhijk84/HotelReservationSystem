@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay | Stayora</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f7f5ef;
+            color: #33332e;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            padding: 24px 8%;
+            background: #fff;
+            border-bottom: 1px solid #eee8dc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            color: #ad8954;
+            font-weight: 700;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .page-heading {
+            text-align: center;
+            padding: 55px 20px 35px;
+        }
+
+        .page-heading span {
+            color: #ad8954;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .page-heading h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin: 12px 0;
+            color: #292923;
+        }
+
+        .page-heading p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .booking-container {
+            max-width: 1050px;
+            margin: 0 auto 70px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .booking-card,
+        .room-card {
+            background: #fff;
+            border: 1px solid #eee8dc;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 8px 30px rgba(70, 55, 30, 0.04);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 22px;
+            color: #333027;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #514c42;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #e5dfd3;
+            border-radius: 7px;
+            background: #fdfcf9;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b89560;
+            box-shadow: 0 0 0 3px rgba(184, 149, 96, 0.10);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #eee9df;
+            margin: 28px 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid #e8e2d7;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 14px;
+        }
+
+        .payment-option:hover {
+            border-color: #b89560;
+            background: #fcfaf5;
+        }
+
+        .payment-option input {
+            accent-color: #ad8954;
+            width: 17px;
+            height: 17px;
+        }
+
+        .upi-apps {
+            display: none;
+            background: #faf8f2;
+            border: 1px solid #eee5d6;
+            padding: 18px;
+            border-radius: 8px;
+            margin: -3px 0 15px;
+        }
+
+        .upi-apps p {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 13px;
+        }
+
+        .upi-app {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 15px 8px 0;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .upi-app input {
+            accent-color: #ad8954;
+        }
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 16px;
+            background: #ad8954;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 12px;
+        }
+
+        .submit-btn:hover {
+            background: #927044;
+            transform: translateY(-2px);
+        }
+
+        .room-card {
+            position: sticky;
+            top: 25px;
+        }
+
+        .room-label {
+            color: #ad8954;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .room-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin: 12px 0 22px;
+        }
+
+        .room-detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eee9df;
+            font-size: 13px;
+        }
+
+        .room-detail span:first-child {
+            color: #888;
+        }
+
+        .room-detail span:last-child {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .price-box {
+            margin-top: 25px;
+            background: #f8f5ed;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .price-box p {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .price-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #ad8954;
+        }
+
+        .price-box small {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #292923;
+            color: #ccc;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .room-card {
+                position: static;
+                grid-row: 1;
+            }
+
+            .page-heading h1 {
+                font-size: 32px;
+            }
+
+            .booking-card,
+            .room-card {
+                padding: 23px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+        .summary-room-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">STAYORA.</div>
+    <a href="{% url 'rooms' %}">← Back to Rooms</a>
+</nav>
+
+<header class="page-heading">
+    <span>YOUR LUXURY EXPERIENCE</span>
+    <h1>Reserve Your Stay</h1>
+    <p>Complete your details and get ready for an unforgettable experience.</p>
+</header>
+
+<div class="booking-container">
+
+    <div class="booking-card">
+
+        <form method="POST">
+            {% csrf_token %}
+            {% if error %}
+    <div style="
+        background: #fff0ed;
+        color: #a33b2b;
+        padding: 14px;
+        border-radius: 7px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    ">
+        {{ error }}
+    </div>
+{% endif %}
+
+            <h2 class="section-title">Guest Information</h2>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="Your phone number">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <textarea name="address" placeholder="Enter your address"></textarea>
+            </div>
+
+            <hr class="divider">
+
+            <h2 class="section-title">Reservation Details</h2>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Check-in Date</label>
+                    <input type="date" name="check_in_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Check-out Date</label>
+                    <input type="date" name="check_out_date" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Guests</label>
+                <input type="number" name="number_of_guests"
+                       min="1" max="{{ room.capacity }}"
+                       placeholder="Number of guests" required>
+            </div>
+
+            <hr class="divider">
+
+            <h2 class="section-title">Payment Details</h2>
+
+            <label class="payment-option">
+                <input type="radio" name="payment_method"
+                       value="Pay at Hotel" required>
+                <span>Pay at Hotel</span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment_method"
+                       value="UPI" id="upiOption">
+                <span>UPI Payment</span>
+            </label>
+
+            <div class="upi-apps" id="upiApps">
+                <p>Select your preferred UPI app</p>
+
+                <label class="upi-app">
+                    <input type="radio" name="upi_app" value="Google Pay">
+                    Google Pay
+                </label>
+
+                <label class="upi-app">
+                    <input type="radio" name="upi_app" value="PhonePe">
+                    PhonePe
+                </label>
+
+                <label class="upi-app">
+                    <input type="radio" name="upi_app" value="Paytm">
+                    Paytm
+                </label>
+            </div>
+
+            <label class="payment-option">
+                <input type="radio" name="payment_method" value="Card">
+                <span>Credit / Debit Card</span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment_method" value="Net Banking">
+                <span>Net Banking</span>
+            </label>
+
+            <button type="submit" class="submit-btn">
+                CONFIRM BOOKING
+            </button>
+
+        </form>
+    </div>
+
+    <aside class="room-card">
+
+    <div class="summary-room-image-container">
+        {% if room.room_number == '104' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+                 alt="Luxury Pool View Suite">
+
+        {% elif room.view_type == 'Beach' and room.room_type == 'Suite' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900"
+                 alt="Luxury Beach Suite">
+
+        {% elif room.view_type == 'Beach' and room.room_type == 'Deluxe' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900"
+                 alt="Deluxe Beach Room">
+
+        {% elif room.view_type == 'Beach' and room.room_type == 'Double' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900"
+                 alt="Beach Double Room">
+
+        {% elif room.view_type == 'Beach' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900"
+                 alt="Beach View Room">
+
+        {% elif room.room_type == 'Suite' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+                 alt="Luxury Suite">
+
+        {% elif room.room_type == 'Deluxe' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=900"
+                 alt="Deluxe Room">
+
+        {% elif room.room_type == 'Double' %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=900"
+                 alt="Double Room">
+
+        {% else %}
+            <img class="summary-room-image"
+                 src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=900"
+                 alt="Single City Room">
+        {% endif %}
+    </div>
+
+    <span class="room-label">YOUR SELECTION</span>
+        <h2>Room Summary</h2>
+
+        <div class="room-detail">
+            <span>Room Number</span>
+            <span>{{ room.room_number }}</span>
+        </div>
+
+        <div class="room-detail">
+            <span>Room Type</span>
+            <span>{{ room.room_type }}</span>
+        </div>
+
+        <div class="room-detail">
+            <span>Room Capacity</span>
+            <span>{{ room.capacity }} Guests</span>
+        </div>
+
+        <div class="room-detail">
+            <span>Room View</span>
+            <span>{{ room.view_type }}</span>
+        </div>
+
+        <div class="price-box">
+            
+<p>PRICE PER NIGHT</p>
+<h3>₹{{ room.price_per_night }}</h3>
+
+<hr style="border: 0; border-top: 1px solid #e5dccb; margin: 18px 0;">
+
+<div class="room-detail">
+    <span>Number of Nights</span>
+    <span id="totalNights">—</span>
+</div>
+
+<div class="room-detail">
+    <span>Price per Night</span>
+    <span>₹{{ room.price_per_night }}</span>
+</div>
+
+<div class="room-detail">
+    <strong>Total Amount</strong>
+    <strong id="totalAmount" style="color: #ad8954;">₹0.00</strong>
+</div>
+
+<small>Taxes or additional charges may apply.</small>
+
+        </div>
+    </aside>
+
+</div>
+
+<footer class="footer">
+    © 2026 Stayora. All Rights Reserved.
+</footer>
+
+<script>
+    const paymentOptions = document.querySelectorAll(
+        'input[name="payment_method"]'
+    );
+
+    const upiApps = document.getElementById('upiApps');
+    const upiAppOptions = document.querySelectorAll(
+        'input[name="upi_app"]'
+    );
+
+    paymentOptions.forEach(option => {
+        option.addEventListener('change', function () {
+            if (this.value === 'UPI') {
+                upiApps.style.display = 'block';
+
+                upiAppOptions.forEach(app => {
+                    app.required = true;
+                });
+            } else {
+                upiApps.style.display = 'none';
+
+                upiAppOptions.forEach(app => {
+                    app.required = false;
+                    app.checked = false;
+                });
+            }
+        });
+    });
+
+    const checkIn = document.querySelector('[name="check_in_date"]');
+    const checkOut = document.querySelector('[name="check_out_date"]');
+
+    checkIn.addEventListener('change', function () {
+        checkOut.min = this.value;
+
+        if (checkOut.value && checkOut.value <= this.value) {
+            checkOut.value = '';
+        }
+    });
+
+const pricePerNight = Number("{{ room.price_per_night }}");
+
+const totalNightsElement = document.getElementById('totalNights');
+const totalAmountElement = document.getElementById('totalAmount');
+
+function calculateBookingAmount() {
+    const checkInValue = checkIn.value;
+    const checkOutValue = checkOut.value;
+
+    if (!checkInValue || !checkOutValue) {
+        totalNightsElement.textContent = '—';
+        totalAmountElement.textContent = '₹0.00';
+        return;
+    }
+
+    const checkInDate = new Date(checkInValue + 'T00:00:00');
+    const checkOutDate = new Date(checkOutValue + 'T00:00:00');
+
+    const difference = checkOutDate - checkInDate;
+    const nights = difference / (1000 * 60 * 60 * 24);
+
+    if (nights <= 0) {
+        totalNightsElement.textContent = 'Invalid dates';
+        totalAmountElement.textContent = '₹0.00';
+        return;
+    }
+
+    const total = nights * pricePerNight;
+
+    totalNightsElement.textContent = nights + (nights === 1 ? ' Night' : ' Nights');
+
+    totalAmountElement.textContent = '₹' + total.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+checkIn.addEventListener('change', calculateBookingAmount);
+checkOut.addEventListener('change', calculateBookingAmount);
+
+</script>
+
+</body>
+</html>

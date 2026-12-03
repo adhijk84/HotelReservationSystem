@@ -1,0 +1,744 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stayora | Luxury Hotel Reservations</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f6f1;
+            color: #25251f;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            background: #fff;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 30px;
+        }
+
+        .hero {
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.4)),
+                url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1800')
+                center/cover;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 6vw, 70px);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .booking {
+            background: white;
+            color: #333;
+            padding: 25px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-radius: 5px;
+        }
+
+        .booking input {
+            padding: 13px;
+            border: 1px solid #ddd;
+            min-width: 160px;
+        }
+
+        .booking button {
+            background: #a8895b;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            cursor: pointer;
+        }
+
+        .about {
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .about h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .about p {
+            color: #777;
+            line-height: 1.8;
+        }
+        .featured {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.featured h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.featured p {
+    color: #777;
+    margin-bottom: 40px;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.featured-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.featured-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.featured-info {
+    padding: 25px;
+}
+
+.featured-info h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.featured-info p {
+    margin-bottom: 10px;
+}
+
+.featured-price {
+    color: #a8895b;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.featured-info a {
+    display: block;
+    text-align: center;
+    background: #a8895b;
+    color: white;
+    padding: 14px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+@media(max-width: 900px) {
+    .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* FEATURED ROOMS */
+
+.featured {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.featured h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.featured-subtitle {
+    color: #777;
+    margin-bottom: 45px;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    text-align: left;
+}
+/* Center the last card when there are 3 featured rooms */
+.featured-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 15px);
+}
+
+.featured-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+}
+
+.featured-image {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.featured-content {
+    padding: 25px;
+}
+
+.featured-content h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.featured-content p {
+    color: #777;
+    margin: 12px 0;
+}
+
+.featured-price {
+    color: #b89560;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.featured-btn {
+    display: block;
+    text-align: center;
+    background: #b89560;
+    color: white;
+    padding: 13px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.view-all {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 14px 30px;
+    background: #b89560;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+@media(max-width: 900px) {
+    .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .featured-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* HOTEL AMENITIES */
+
+.amenities {
+    padding: 80px 8%;
+    text-align: center;
+    background: #fff;
+}
+
+.amenities h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.amenities-subtitle {
+    color: #777;
+    margin-bottom: 45px;
+}
+
+.amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.amenity-card {
+    background: #f8f6f1;
+    padding: 40px 25px;
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+.amenity-card:hover {
+    transform: translateY(-8px);
+}
+
+.amenity-icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.amenity-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.amenity-card p {
+    color: #777;
+    line-height: 1.7;
+}
+
+@media(max-width: 900px) {
+    .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .amenities-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FOOTER SECTION */
+
+.footer {
+    background: #25251f;
+    color: #fff;
+    padding: 65px 8% 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 45px;
+}
+
+.footer-logo {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 3px;
+    color: #b89560;
+    margin-bottom: 20px;
+}
+
+.footer-column h3 {
+    color: #b89560;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.footer-column p {
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.footer-column a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 13px;
+    transition: color 0.3s;
+}
+
+.footer-column a:hover {
+    color: #b89560;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.footer-social a {
+    display: inline-block;
+    color: #b89560;
+    border: 1px solid #b89560;
+    padding: 9px 12px;
+    border-radius: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #555;
+    padding-top: 22px;
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+@media(max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">STAYORA.</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="{% url 'rooms' %}">Rooms</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Experience Luxury.<br>Embrace Comfort.</h1>
+
+        <p>Your perfect escape begins with Stayora.</p>
+
+        
+<form class="booking" method="GET" action="{% url 'rooms' %}">
+
+    <input
+        type="date"
+        name="check_in"
+        aria-label="Check-in date"
+        required
+    >
+
+    <input
+        type="date"
+        name="check_out"
+        aria-label="Check-out date"
+        required
+    >
+
+    <input
+        type="number"
+        name="guests"
+        placeholder="Guests"
+        min="1"
+        value="1"
+        required
+    >
+
+    <button type="submit">EXPLORE ROOMS</button>
+
+</form>
+
+    </section>
+    
+
+
+<!-- FEATURED ROOMS SECTION -->
+<section class="featured">
+
+    <h2>Our Featured Rooms</h2>
+    <p>Discover comfort and elegance at Stayora.</p>
+
+    <div class="featured-grid">
+
+        {% for room in featured_rooms %}
+
+        <div class="featured-card">
+
+            <!-- ROOM IMAGE -->
+            <div class="featured-image">
+
+                {% if room.room_number == '104' %}
+
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+                         alt="Luxury Pool View Suite">
+
+                {% elif room.view_type == 'Beach' and room.room_type == 'Suite' %}
+
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=900"
+                         alt="Luxury Beach Suite">
+
+                {% elif room.view_type == 'Beach' and room.room_type == 'Deluxe' %}
+
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=900"
+                         alt="Deluxe Beach Room">
+
+                {% elif room.view_type == 'Beach' and room.room_type == 'Double' %}
+
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900"
+                         alt="Beach Double Room">
+
+                {% elif room.view_type == 'Beach' %}
+
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=900"
+                         alt="Beach View Room">
+
+                {% elif room.room_type == 'Suite' %}
+
+                    <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900"
+                         alt="Luxury Suite">
+
+                {% elif room.room_type == 'Deluxe' %}
+
+                    <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=900"
+                         alt="Deluxe Room">
+
+                {% elif room.room_type == 'Double' %}
+
+                    <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=900"
+                         alt="Double Room">
+
+                {% else %}
+
+                    <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=900"
+                         alt="Single City Room">
+
+                {% endif %}
+
+            </div>
+
+            <!-- ROOM DETAILS -->
+            <div class="featured-info">
+
+                <h3>Room {{ room.room_number }}</h3>
+
+                <p>Room Type: {{ room.room_type }}</p>
+
+                <p>Capacity: {{ room.capacity }} Guests</p>
+
+                <p>View: {{ room.view_type }}</p>
+
+                <div class="featured-price">
+                    ₹{{ room.price_per_night }} / night
+                </div>
+
+                <a href="{% url 'book_room' room.room_id %}">
+                    Book Now
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No featured rooms available currently.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'rooms' %}" class="view-all">
+        View All Rooms
+    </a>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    
+        <h2>Welcome to Stayora</h2>
+
+        <p>
+            Discover exceptional stays, timeless elegance
+            and unforgettable experiences.
+            Your comfort is our priority.
+        </p>
+    </section>
+
+<!-- HOTEL AMENITIES SECTION -->
+
+<section class="amenities" id=""amenities>
+
+    <h2>Our Premium Amenities</h2>
+
+    <p class="amenities-subtitle">
+        Everything you need for a comfortable and memorable stay.
+    </p>
+
+    <div class="amenities-grid">
+
+        <div class="amenity-card">
+            <div class="amenity-icon">🏊</div>
+            <h3>Swimming Pool</h3>
+            <p>Relax and refresh yourself in our beautiful swimming pool.</p>
+        </div>
+
+        <div class="amenity-card">
+            <div class="amenity-icon">🍽️</div>
+            <h3>Restaurant</h3>
+            <p>Enjoy delicious meals prepared by our expert chefs.</p>
+        </div>
+
+        <div class="amenity-card">
+            <div class="amenity-icon">📶</div>
+            <h3>Free Wi-Fi</h3>
+            <p>Stay connected with complimentary high-speed internet.</p>
+        </div>
+
+        <div class="amenity-card">
+            <div class="amenity-icon">💆</div>
+            <h3>Spa & Wellness</h3>
+            <p>Experience relaxation with our wellness services.</p>
+        </div>
+
+        <div class="amenity-card">
+            <div class="amenity-icon">🏋️</div>
+            <h3>Fitness Center</h3>
+            <p>Maintain your fitness routine during your stay.</p>
+        </div>
+
+        <div class="amenity-card">
+            <div class="amenity-icon">🚗</div>
+            <h3>Free Parking</h3>
+            <p>Enjoy convenient and secure parking facilities.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER SECTION -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- BRAND -->
+        <div class="footer-column">
+
+            <h2 class="footer-logo">STAYORA.</h2>
+
+            <p>
+                Experience luxury, embrace comfort.
+                Discover exceptional stays and
+                unforgettable experiences with Stayora.
+            </p>
+
+            <div class="footer-social">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Twitter">X</a>
+            </div>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
+
+            <h3>Quick Links</h3>
+
+            <a href="/">Home</a>
+            <a href="{% url 'rooms' %}">Our Rooms</a>
+            <a href="#about">About Us</a>
+            <a href="#amenities">Amenities</a>
+
+        </div>
+
+        <!-- CONTACT -->
+        
+<div class="footer-column">
+
+    <h3>Contact Us</h3>
+
+    <p>📍 Stayora Luxury Hotel,Munnar, Kerala, India</p>
+
+    <p>📞 <a href="tel:+919876543210">+91 98765 43210</a></p>
+
+    <p>✉️ <a href="mailto:reservations@stayora.com">reservations@stayora.com</a></p>
+
+    <p>🕒 24/7 Guest Support</p>
+
+</div>
+
+
+        <!-- SERVICES -->
+        <div class="footer-column">
+
+            <h3>Our Services</h3>
+
+            <p>Luxury Accommodation</p>
+            <p>Restaurant & Dining</p>
+            <p>Spa & Wellness</p>
+            <p>Guest Assistance</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Stayora. All Rights Reserved.
+            Designed for Your Comfort.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+</body>
+</html>
